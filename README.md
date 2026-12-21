@@ -40,9 +40,26 @@ pnpm run lint          # Run Oxlint
 pnpm run check         # Check TypeScript types
 pnpm run test          # Run all tests once
 pnpm run test:watch    # Rerun tests as files change
-pnpm run build         # Check types and build for production
+pnpm run build         # Build for production
 pnpm run preview       # Serve the production build locally
 ```
+
+## Deployment
+
+The [CI/CD workflow](.github/workflows/ci-cd.yml) checks formatting, lint, types, tests, and the production build on pushes and pull requests. Only pushes to `main` deploy the same [`dist/`](dist/) directory to Cloudflare Workers Static Assets on the same runner. GitHub Pages retains its last deployment during migration.
+
+Create the `latyp` Worker and manage its custom domain in the Cloudflare dashboard. Keep the Vite base at `/`. The [Worker configuration](cloudflare.config.ts) disables the default `workers.dev` route and version preview URLs.
+
+Set `CLOUDFLARE_ACCOUNT_ID` and `DEPLOYMENT_URL` as variables in the `cloudflare` GitHub environment. Store `CLOUDFLARE_API_TOKEN` as an environment secret and scope it to the `latyp` Worker.
+
+To validate a production build locally without uploading it, run:
+
+```bash
+pnpm run build
+pnpm run deploy --dry-run
+```
+
+The CLI writes local output to [`.cloudflare/`](.cloudflare/). Running `pnpm run deploy` without `--dry-run` publishes the existing build without rebuilding it.
 
 ## License
 

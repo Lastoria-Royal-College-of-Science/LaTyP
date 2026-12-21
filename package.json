@@ -5,8 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vp dev",
-    "build": "tsc && vp build",
+    "build": "vp build",
     "preview": "vp preview",
+    "deploy": "cf deploy ./dist",
     "format": "vp fmt .",
     "format:check": "vp fmt . --check",
     "lint": "vp lint .",
@@ -24,6 +25,7 @@
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.2",
+    "cf": "1.2.0",
     "tailwindcss": "^4.3.0",
     "typescript": "~6.0.2",
     "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4001",

@@ -12,8 +12,9 @@ dist
 dist-ssr
 *.local
 
-# vite cache
+# Local tool output
 .vite/
+.cloudflare/
 
 # Editor directories and files
 .vscode/*
