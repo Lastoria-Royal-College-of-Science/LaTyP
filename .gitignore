@@ -15,7 +15,7 @@ dist-ssr
 # vite cache
 .vite/
 
-# 録画デモ動画（バイナリは履歴に含めない）
+# Demo recordings (keep video binaries out of version control)
 recordings/
 
 # Editor directories and files

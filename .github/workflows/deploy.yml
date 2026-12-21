@@ -5,13 +5,13 @@ on:
     branches: [main]
   workflow_dispatch:
 
-# GitHub Pages へのデプロイに必要な権限
+# Permissions required to deploy to GitHub Pages
 permissions:
   contents: read
   pages: write
   id-token: write
 
-# 同時実行は1つにまとめる（古いデプロイはキャンセル）
+# Run one deployment at a time and cancel any older deployment.
 concurrency:
   group: pages
   cancel-in-progress: true
