@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect } from "vite-plus/test";
 import { normalizeLatex, latexEquals, tokenizeLatex } from "./normalizeLatex";
 
 describe("tokenizeLatex", () => {
@@ -52,7 +52,9 @@ describe("normalizeLatex: command synonyms", () => {
     expect(normalizeLatex("a \\le b")).toBe(normalizeLatex("a \\leq b"));
   });
   it("treats \\dfrac and \\frac as equivalent", () => {
-    expect(normalizeLatex("\\dfrac{1}{2}")).toBe(normalizeLatex("\\frac{1}{2}"));
+    expect(normalizeLatex("\\dfrac{1}{2}")).toBe(
+      normalizeLatex("\\frac{1}{2}"),
+    );
   });
 });
 
@@ -105,9 +107,9 @@ describe("latexEquals: semantic matching through rendering", () => {
     expect(latexEquals("\\mathrm{d}y", "dx")).toBe(false);
   });
   it("supports braket notation", () => {
-    expect(latexEquals("\\braket{\\phi|\\psi}", "\\braket{\\phi | \\psi}")).toBe(
-      true,
-    );
+    expect(
+      latexEquals("\\braket{\\phi|\\psi}", "\\braket{\\phi | \\psi}"),
+    ).toBe(true);
   });
 });
 
@@ -122,7 +124,12 @@ describe("latexEquals: additional accepted notation rules", () => {
   });
   it("allows {} to be omitted for one-character \\frac arguments", () => {
     expect(latexEquals("\\frac lg", "\\frac{l}{g}")).toBe(true);
-    expect(latexEquals("T = 2\\pi\\sqrt{\\frac lg}", "T = 2\\pi\\sqrt{\\frac{l}{g}}")).toBe(true);
+    expect(
+      latexEquals(
+        "T = 2\\pi\\sqrt{\\frac lg}",
+        "T = 2\\pi\\sqrt{\\frac{l}{g}}",
+      ),
+    ).toBe(true);
     expect(latexEquals("\\frac12", "\\frac{1}{2}")).toBe(true);
   });
   it("allows absolute value as |, \\lvert\\rvert, or \\abs", () => {
@@ -150,7 +157,9 @@ describe("latexEquals: differential d can be plain d, \\dd, or roman d", () => {
   it("matches dx, \\dd x, and \\mathrm{d}x", () => {
     expect(latexEquals("\\int x^2 dx", "\\int x^2 \\, \\dd x")).toBe(true);
     expect(latexEquals("\\int x^2 \\dd x", "\\int x^2 dx")).toBe(true);
-    expect(latexEquals("\\int x^2 \\mathrm{d}x", "\\int x^2 \\dd x")).toBe(true);
+    expect(latexEquals("\\int x^2 \\mathrm{d}x", "\\int x^2 \\dd x")).toBe(
+      true,
+    );
   });
   it("Gaussian integral: dx notation matches the model answer using \\, \\dd x", () => {
     expect(

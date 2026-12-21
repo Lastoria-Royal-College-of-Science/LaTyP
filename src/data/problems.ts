@@ -16,13 +16,15 @@ export const DIFFICULTY_INFO: Record<
   highschool: {
     name: "High School",
     multiplier: 1.0,
-    description: "Core formulas from calculus, vectors, trigonometry, and mechanics",
+    description:
+      "Core formulas from calculus, vectors, trigonometry, and mechanics",
     accent: "emerald",
   },
   university: {
     name: "University",
     multiplier: 1.5,
-    description: "Linear algebra, analysis, electromagnetism, and quantum mechanics",
+    description:
+      "Linear algebra, analysis, electromagnetism, and quantum mechanics",
     accent: "blue",
   },
   mixed: {
@@ -33,6 +35,8 @@ export const DIFFICULTY_INFO: Record<
   },
 };
 
+// Keep one formula per line for review.
+// oxfmt-ignore
 export const PROBLEMS: Problem[] = [
   // ===== High school level: mathematics =====
   { id: "h1", difficulty: "highschool", latex: "\\int x^2 \\, dx = \\frac{x^3}{3} + C", label: "Indefinite integral" },

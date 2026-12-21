@@ -33,7 +33,11 @@ export default function App() {
           difficulty={screen.difficulty}
           problems={screen.problems}
           onFinish={(results) =>
-            setScreen({ kind: "result", difficulty: screen.difficulty, results })
+            setScreen({
+              kind: "result",
+              difficulty: screen.difficulty,
+              results,
+            })
           }
         />
       )}

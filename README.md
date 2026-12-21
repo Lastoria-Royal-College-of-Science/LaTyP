@@ -22,7 +22,7 @@ The game randomly selects questions from a large formula pool and uses flexible 
 
 ## Tech Stack
 
-- React 19 + TypeScript + Vite
+- React 19 + TypeScript + Vite+
 - Tailwind CSS v4
 - KaTeX (formula rendering)
 - Vitest (unit tests)
@@ -33,9 +33,15 @@ Requires Node.js 26 or later and pnpm 12.30.1.
 
 ```bash
 pnpm install
-pnpm run dev    # Start the development server
-pnpm run test   # Run unit tests for normalization logic and rendering validation for all questions
-pnpm run build  # Build for production
+pnpm run dev           # Start the development server
+pnpm run format        # Format files with Oxfmt
+pnpm run format:check  # Check formatting without writing files
+pnpm run lint          # Run Oxlint
+pnpm run check         # Check TypeScript types
+pnpm run test          # Run all tests once
+pnpm run test:watch    # Rerun tests as files change
+pnpm run build         # Check types and build for production
+pnpm run preview       # Serve the production build locally
 ```
 
 ## License

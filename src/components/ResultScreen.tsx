@@ -52,20 +52,20 @@ export default function ResultScreen({
         </span>
         <span className="mt-2 text-gray-500">Accuracy {accuracy}%</span>
         <div className="mt-5 grid grid-cols-4 gap-3 w-full max-w-md text-center">
-          {(["correct", "incorrect", "pass", "timeout"] as QuestionStatus[]).map(
-            (st) => (
-              <div key={st} className="bg-gray-50 rounded-xl py-3">
-                <div
-                  className={`text-xs font-semibold inline-block px-2 py-0.5 rounded-full ${STATUS_LABEL[st].cls}`}
-                >
-                  {STATUS_LABEL[st].text}
-                </div>
-                <div className="text-2xl font-bold text-gray-700 mt-1 tabular-nums">
-                  {count(st)}
-                </div>
+          {(
+            ["correct", "incorrect", "pass", "timeout"] as QuestionStatus[]
+          ).map((st) => (
+            <div key={st} className="bg-gray-50 rounded-xl py-3">
+              <div
+                className={`text-xs font-semibold inline-block px-2 py-0.5 rounded-full ${STATUS_LABEL[st].cls}`}
+              >
+                {STATUS_LABEL[st].text}
               </div>
-            ),
-          )}
+              <div className="text-2xl font-bold text-gray-700 mt-1 tabular-nums">
+                {count(st)}
+              </div>
+            </div>
+          ))}
         </div>
         <div className="mt-6 flex gap-4">
           <button

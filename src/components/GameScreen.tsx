@@ -77,19 +77,22 @@ export default function GameScreen({
           total: result.score,
         });
       }
-      window.setTimeout(() => {
-        if (index + 1 >= problems.length) {
-          onFinish(resultsRef.current);
-          return;
-        }
-        setIndex(index + 1);
-        setInput("");
-        setWrongAttempts(0);
-        setTimeLeft(timeLimitFor(problems[index + 1]));
-        setFeedback(null);
-        transitioningRef.current = false;
-        inputRef.current?.focus();
-      }, result.status === "correct" ? 900 : 700);
+      window.setTimeout(
+        () => {
+          if (index + 1 >= problems.length) {
+            onFinish(resultsRef.current);
+            return;
+          }
+          setIndex(index + 1);
+          setInput("");
+          setWrongAttempts(0);
+          setTimeLeft(timeLimitFor(problems[index + 1]));
+          setFeedback(null);
+          transitioningRef.current = false;
+          inputRef.current?.focus();
+        },
+        result.status === "correct" ? 900 : 700,
+      );
     },
     [index, problems, onFinish],
   );
@@ -235,7 +238,9 @@ export default function GameScreen({
           >
             Swapped to another question without counting this one.
           </span>
-          <span className="text-gray-400">{Math.ceil(timeLeft)} seconds left</span>
+          <span className="text-gray-400">
+            {Math.ceil(timeLeft)} seconds left
+          </span>
         </div>
       </div>
 
@@ -250,7 +255,10 @@ export default function GameScreen({
         <span className="absolute top-3 left-4 text-xs font-semibold text-gray-400">
           Target
         </span>
-        <LatexRenderer latex={problem.latex} className="text-xl text-gray-800" />
+        <LatexRenderer
+          latex={problem.latex}
+          className="text-xl text-gray-800"
+        />
         {feedback === "correct" && (
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
             <span className="text-5xl font-black text-emerald-500/90 animate-stamp">

@@ -15,9 +15,6 @@ dist-ssr
 # vite cache
 .vite/
 
-# Demo recordings (keep video binaries out of version control)
-recordings/
-
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

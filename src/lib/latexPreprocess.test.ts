@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect } from "vite-plus/test";
 import { expandDerivatives } from "./latexPreprocess";
 
 describe("expandDerivatives", () => {
@@ -13,7 +13,9 @@ describe("expandDerivatives", () => {
     );
   });
   it("\\pdv{x}（演算子形）", () => {
-    expect(expandDerivatives("\\pdv{x}")).toBe("\\frac{\\partial}{\\partial x}");
+    expect(expandDerivatives("\\pdv{x}")).toBe(
+      "\\frac{\\partial}{\\partial x}",
+    );
   });
   it("\\dv[2]{x}{t}", () => {
     expect(expandDerivatives("\\dv[2]{x}{t}")).toBe(

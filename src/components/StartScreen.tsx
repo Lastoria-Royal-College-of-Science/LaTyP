@@ -5,7 +5,10 @@ type Props = {
   onStart: (difficulty: Difficulty) => void;
 };
 
-const CARD_STYLES: Record<Difficulty, { border: string; badge: string; button: string }> = {
+const CARD_STYLES: Record<
+  Difficulty,
+  { border: string; badge: string; button: string }
+> = {
   highschool: {
     border: "border-emerald-200 hover:border-emerald-400",
     badge: "bg-emerald-100 text-emerald-700",
@@ -36,7 +39,8 @@ export default function StartScreen({ onStart }: Props) {
         Math Typing
       </h1>
       <p className="mt-3 text-gray-500">
-        Type formulas in LaTeX. Equivalent notation is accepted automatically when the meaning matches.
+        Type formulas in LaTeX. Equivalent notation is accepted automatically
+        when the meaning matches.
       </p>
 
       <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-4xl">
@@ -50,12 +54,16 @@ export default function StartScreen({ onStart }: Props) {
               className={`group bg-white rounded-2xl border-2 ${style.border} shadow-sm hover:shadow-lg transition-all p-6 text-left flex flex-col gap-4 cursor-pointer`}
             >
               <div className="flex items-center justify-between">
-                <span className={`text-xs font-semibold px-2.5 py-1 rounded-full ${style.badge}`}>
+                <span
+                  className={`text-xs font-semibold px-2.5 py-1 rounded-full ${style.badge}`}
+                >
                   ×{info.multiplier.toFixed(1)} multiplier
                 </span>
               </div>
               <h2 className="text-xl font-bold text-gray-800">{info.name}</h2>
-              <p className="text-sm text-gray-500 min-h-10">{info.description}</p>
+              <p className="text-sm text-gray-500 min-h-10">
+                {info.description}
+              </p>
               <div className="bg-gray-50 rounded-lg py-3 flex items-center justify-center min-h-16">
                 <LatexRenderer latex={SAMPLE[d]} className="text-gray-700" />
               </div>
@@ -71,13 +79,16 @@ export default function StartScreen({ onStart }: Props) {
 
       <div className="mt-10 text-sm text-gray-400 max-w-2xl text-center leading-relaxed">
         <p>
-          10 questions per game. Time limits range from 20 to 60 seconds based on formula length. Press Enter to submit and Esc to pass.
+          10 questions per game. Time limits range from 20 to 60 seconds based
+          on formula length. Press Enter to submit and Esc to pass.
         </p>
         <p className="mt-1 text-sky-500">
-          Pass within the first 5 seconds to swap in another question without counting it.
+          Pass within the first 5 seconds to swap in another question without
+          counting it.
         </p>
         <p className="mt-1">
-          Supports physics (\dd, \grad, \rot...), bm (\bm), and braket (\bra, \ket, \braket) macros.
+          Supports physics (\dd, \grad, \rot...), bm (\bm), and braket (\bra,
+          \ket, \braket) macros.
         </p>
       </div>
     </div>
