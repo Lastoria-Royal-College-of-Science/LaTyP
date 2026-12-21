@@ -20,13 +20,6 @@ The game randomly selects questions from a large formula pool and uses flexible 
 - **Scoring** — base points (character count × difficulty multiplier) plus a time bonus based on the remaining time
 - **Results and review** — check your score, accuracy, result breakdown, and the model LaTeX for every question that appeared
 
-## Tech Stack
-
-- React 19 + TypeScript + Vite+
-- Tailwind CSS v4
-- KaTeX (formula rendering)
-- Vitest (unit tests)
-
 ## Development
 
 Requires Node.js 26 or later and pnpm 12.30.1.
@@ -60,7 +53,3 @@ pnpm run deploy --dry-run
 ```
 
 The CLI writes local output to [`.cloudflare/`](.cloudflare/). Running `pnpm run deploy` without `--dry-run` publishes the existing build without rebuilding it.
-
-## License
-
-MIT License
