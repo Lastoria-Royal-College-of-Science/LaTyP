@@ -2,6 +2,14 @@
   "name": "latyp",
   "private": true,
   "version": "0.2.0",
+  "description": "A timed LaTeX typing game with math and physics formulas, live previews, and support for equivalent notation.",
+  "keywords": [
+    "latex",
+    "typing-game",
+    "mathematics",
+    "physics",
+    "katex"
+  ],
   "type": "module",
   "scripts": {
     "dev": "vp dev",
