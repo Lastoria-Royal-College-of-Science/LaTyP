@@ -1,55 +1,41 @@
-# Math Typing — Math Typing Game
+# LaTyP
 
-A feature-rich web typing game for physics and mathematics formulas written in LaTeX.
-The game randomly selects questions from a large formula pool and uses flexible answer checking that accepts equivalent notation when the meaning matches.
+A timed LaTeX typing game with math and physics formulas, live previews, and support for equivalent notation.
 
-## Features
+[Play LaTyP](https://latyp.com/)
 
-- **Three difficulty levels** — High school / University / Mixed (100+ total questions)
-  - High school: calculus, vectors, trigonometric functions, and mechanics
-  - University: linear algebra, analysis, electromagnetism, quantum mechanics, and mathematical physics (Fourier transforms, Laurent series, special functions)
-  - Mixed: all topics mixed with applied physics (partition functions, Berry phase and curvature, Schwarzschild metric, transfer matrices, Fermi-Dirac/Bose-Einstein distributions, first-order perturbation, and more)
-- **KaTeX rendering** — supports `physics` (`\dd`, `\grad`, `\rot`, ...), `bm` (`\bm`), and `braket` (`\bra`, `\ket`, `\braket`) macros
-- **Flexible answer checking** — compares KaTeX rendering results instead of requiring exact string matches, accepting notation differences such as:
-  - Spaces or no spaces (`\int x dx` ⇔ `\int xdx`)
-  - Optional braces (`\frac12` ⇔ `\frac{1}{2}`)
-  - Command synonyms (`\to` ⇔ `\rightarrow`)
-  - Equivalent macro expansions (`\bm{v}` ⇔ `\boldsymbol{v}`)
-  - Roman type for differentials (`\mathrm{d}x` ⇔ `dx` ⇔ `\dd x`)
-- **Game system** — time limits based on formula length (20-60 seconds), Pass function, and real-time previews for both the target and your input
-- **Scoring** — base points (character count × difficulty multiplier) plus a time bonus based on the remaining time
-- **Results and review** — check your score, accuracy, result breakdown, and the model LaTeX for every question that appeared
+## Overview
 
-## Development
+Choose **High School** for topics such as trigonometry and mechanics, **University** for topics such as linear algebra and quantum mechanics, or **Mixed** to draw from the [full question pool](src/data/problems.ts).
 
-Requires Node.js 26 or later and pnpm 12.30.1.
+Each round contains 10 randomly selected questions. You have 20 to 60 seconds per question, depending on the length of the target formula. Type the LaTeX source and compare the live preview with the target.
+
+- Press <kbd>Enter</kbd> to check your answer. You can retry until time runs out.
+- Press <kbd>Esc</kbd> within the first five seconds to swap in an unused question without counting the current one. After that, or if no replacement remains, <kbd>Esc</kbd> counts as a pass.
+
+Correct answers earn points for the length of the model answer and a bonus for each whole second remaining. Each question keeps its own difficulty multiplier, even in Mixed mode. At the end of the round, review your score, accuracy, and the model LaTeX for each question.
+
+## Answer checking
+
+LaTyP uses KaTeX to render formulas and accepts common variations in LaTeX notation. For example, you can type `\frac12` for `\frac{1}{2}`, `\to` for `\rightarrow`, or `\bm{v}` for `\boldsymbol{v}`.
+
+The [answer checker](src/lib/normalizeLatex.ts) compares parsed expressions, rendered output, and normalized LaTeX. It does not prove algebraic equivalence. Aim to reproduce the displayed form of the formula.
+
+## Local development
+
+Use Node.js 26 or later and the pnpm version specified in [`package.json`](package.json).
 
 ```bash
 pnpm install
-pnpm run dev           # Start the development server
-pnpm run format        # Format files with Oxfmt
-pnpm run format:check  # Check formatting without writing files
-pnpm run lint          # Run Oxlint
-pnpm run check         # Check TypeScript types
-pnpm run test          # Run all tests once
-pnpm run test:watch    # Rerun tests as files change
-pnpm run build         # Build for production
-pnpm run preview       # Serve the production build locally
+pnpm run dev
 ```
 
-## Deployment
-
-The [CI/CD workflow](.github/workflows/ci-cd.yml) checks formatting, lint, types, tests, and the production build on pushes and pull requests. Only pushes to `main` deploy the same [`dist/`](dist/) directory to Cloudflare Workers Static Assets on the same runner. GitHub Pages retains its last deployment during migration.
-
-Create the `latyp` Worker and manage its custom domain in the Cloudflare dashboard. Keep the Vite base at `/`. The [Worker configuration](cloudflare.config.ts) disables the default `workers.dev` route and version preview URLs.
-
-Set `CLOUDFLARE_ACCOUNT_ID` and `DEPLOYMENT_URL` as variables in the `cloudflare` GitHub environment. Store `CLOUDFLARE_API_TOKEN` as an environment secret and scope it to the `latyp` Worker.
-
-To validate a production build locally without uploading it, run:
+Before opening a pull request, run the same checks as [CI](.github/workflows/ci-cd.yml).
 
 ```bash
+pnpm run format:check
+pnpm run lint
+pnpm run check
+pnpm run test
 pnpm run build
-pnpm run deploy --dry-run
 ```
-
-The CLI writes local output to [`.cloudflare/`](.cloudflare/). Running `pnpm run deploy` without `--dry-run` publishes the existing build without rebuilding it.

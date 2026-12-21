@@ -36,7 +36,7 @@ export default function StartScreen({ onStart }: Props) {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center px-4 py-12">
       <h1 className="text-4xl sm:text-5xl font-bold text-gray-800 tracking-tight">
-        Math Typing
+        LaTyP
       </h1>
       <p className="mt-3 text-gray-500">
         Type formulas in LaTeX. Equivalent notation is accepted automatically
