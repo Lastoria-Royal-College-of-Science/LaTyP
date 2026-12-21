@@ -2,8 +2,6 @@
 
 A timed LaTeX typing game with math and physics formulas, live previews, and support for equivalent notation.
 
-[Play LaTyP](https://latyp.com/)
-
 ## Overview
 
 Choose **High School** for topics such as trigonometry and mechanics, **University** for topics such as linear algebra and quantum mechanics, or **Mixed** to draw from the [full question pool](src/data/problems.ts).
