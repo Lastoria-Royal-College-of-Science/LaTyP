@@ -29,11 +29,13 @@ The game randomly selects questions from a large formula pool and uses flexible 
 
 ## Development
 
+Requires Node.js 26 or later and pnpm 12.30.1.
+
 ```bash
-npm install
-npm run dev      # Start the development server
-npm test         # Run unit tests for normalization logic and rendering validation for all questions
-npm run build    # Build for production
+pnpm install
+pnpm run dev    # Start the development server
+pnpm run test   # Run unit tests for normalization logic and rendering validation for all questions
+pnpm run build  # Build for production
 ```
 
 ## License
