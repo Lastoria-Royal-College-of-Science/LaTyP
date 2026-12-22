@@ -1,66 +1,46 @@
 # AGENTS.md
 
-## Scope
+## Scope and architecture
 
-These instructions apply to the entire LaTyP repository. LaTyP is a timed LaTeX typing game. Keep gameplay, formula rendering, answer checking, and review in the browser. Preserve the static deployment model and the single-package layout.
+Keep LaTyP a single static package with gameplay, rendering, answer checking, and review in the browser. Use `LaTyP` for the product and `latyp` for the package and Worker. Write user-facing text, documentation, and code comments in English.
 
-Use `LaTyP` for the product name and `latyp` for the package and Worker. Keep user-facing text, documentation, and code comments in English. Preserve the user's existing edits. Do not commit, push, open pull requests, deploy, or change remote settings without explicit authorization.
+Use TypeScript. Keep calculations and parsing independent of React. The UI owns timers, focus, keyboard events, and screen transitions. Preserve existing edits. Do not commit, push, open pull requests, deploy, or change remote settings without explicit authorization.
 
-## Repository map
+## Mathematical content
 
-- `src/App.tsx` owns screen transitions, round initialization, and retry behavior.
-- `src/components/StartScreen.tsx`, `GameScreen.tsx`, and `ResultScreen.tsx` handle difficulty selection, gameplay, and review. Keep timers, focus, and keyboard events in the UI layer.
-- `src/data/problems.ts` holds the question bank, difficulty metadata, pool selection, and time limits. Keep one entry per line and preserve the formatter directive above the array.
-- `src/lib/score.ts` defines effective length, score breakdowns, and question results.
-- `src/components/LatexRenderer.tsx` renders the preview. `src/lib/katexMacros.ts`, `src/lib/latexPreprocess.ts`, and `src/lib/normalizeLatex.ts` define macros, derivative expansion, and answer comparison.
-- `src/index.css` and Tailwind CSS classes in React components control presentation.
+- Check the mathematics and physics of every new or corrected formula independently of KaTeX rendering. Preserve necessary assumptions, domains, and conditions of validity. Follow the question bank's notation and check that the review label describes the formula.
+- Keep question IDs unique and stable. Preserve one entry per line and the formatter directive in `src/data/problems.ts`. Check the timing and scoring impact of edits even when two expressions render identically.
 
 ## Gameplay invariants
 
-Preserve the following behavior unless the task explicitly changes it.
+Preserve these rules unless the task explicitly changes them. Treat balance changes as deliberate product decisions.
 
-- Start each round with 10 distinct questions. Mixed draws from the entire bank. Keep question IDs unique and stable across edits.
-- The model LaTeX length excluding whitespace determines both the time limit and base score. Round the length multiplied by 1.2 to the nearest second and clamp it to 20–60 seconds.
-- Enter checks the answer. An incorrect attempt allows another try while time remains. Esc swaps the question when elapsed time is at most five seconds and an unused replacement exists. Exclude all initially drawn IDs and every previous replacement. A swap resets the timer and input without consuming a result slot. Otherwise Esc records a pass.
-- On expiry, record `incorrect` if the player submitted a wrong answer or left nonblank input. Otherwise record `timeout`. Record each question only once, including when a submission coincides with expiry.
-- For correct answers, use the individual question's multiplier even in Mixed mode. Round the base (`length × multiplier × 10`) and bonus (`whole seconds left × multiplier × 5`) separately. Other outcomes earn zero points.
-- Keep the target, final input, status, and score breakdown consistent across feedback and review. Preserve keyboard focus when advancing or swapping.
+- Draw 10 distinct questions. Mixed draws from the whole bank. Score each question using its own difficulty.
+- Both time limit and base score use the original model LaTeX length excluding whitespace, before rendering or normalization. Round base points and the whole-second time bonus separately. Only correct answers earn points.
+- Enter checks the answer. Allow retries while time remains. Esc swaps only within the first five seconds (inclusive) and only if an unused replacement exists. Exclude all initial questions and previous replacements. Reset input and timer without consuming a result slot. Otherwise Esc records a pass.
+- On expiry, record `incorrect` after a wrong submission or with nonblank input, otherwise `timeout`. Record each question once even if submission coincides with expiry. Preserve focus across advances and swaps. Keep target, final input, status, and score breakdown consistent between feedback and review.
 
-## LaTeX and answer checking
+## LaTeX rendering and answer checking
 
-- Keep the original model LaTeX available for scoring and review. Apply transformations at rendering or comparison time. Preserve command boundaries and grouping when normalizing.
-- `latexEquals` rejects empty input, checks trimmed equality, then tries canonicalized KaTeX trees, rendered output, and normalized strings. Preserve the fallback order and the distinction between comparison macros and display macros. The checker recognizes notation variants and does not establish algebraic equivalence.
-- Treat typed LaTeX as untrusted. Keep KaTeX rendering at `trust: false`, isolate macro state per call, and preserve the preview fallback for incomplete input. Never inject raw player input as HTML.
-- Keep KaTeX pinned to an exact version. The checker calls the internal `katex.__parse` API. When upgrading, verify the tree comparison path as well as the fallback paths. Passing rendering tests alone cannot establish that the parser still works.
+- Preserve the original model for scoring and review. Accept notation variants without attempting general algebraic equivalence. Preserve command boundaries and grouping. Avoid broadening comparison to accommodate a single example.
+- Keep display and comparison macros distinct. Preserve the fallback order in `latexEquals` after rejecting empty input: trimmed equality, canonicalized KaTeX trees, rendered output, then normalized strings.
+- Treat player input as untrusted. Keep `trust: false`, isolate macro state per call, retain the incomplete-input preview fallback, and never inject raw input as HTML.
+- Pin KaTeX exactly because comparison uses the internal `katex.__parse` API. Verify tree comparison and each fallback separately on upgrades. Rendering alone can hide a broken parser.
 
-## Tooling and dependencies
+## Dependencies and deployment
 
-Use Node.js 26 or later and the pnpm version in `package.json`. Run `pnpm install` from the root, or `pnpm ci` for a clean lockfile install. Keep pnpm scripts as the entry point to the local Vite+ CLI. Use `pnpm run check` for TypeScript separately from `pnpm run build`.
+Use pnpm to update dependencies and the lockfile together. Keep browser runtime dependencies separate from development tools. Preserve unified Vite resolution through the workspace catalog and the existing `workerd` build policy.
 
-- Keep React, React DOM, KaTeX, and other browser runtime dependencies in `dependencies`. Put build, test, type, and deployment tools in `devDependencies`. Use pnpm to update `pnpm-lock.yaml` with dependency changes.
-- `pnpm-workspace.yaml` centralizes Vite and Vite+ versions for this single package. Keep the `vite` alias to `@voidzero-dev/vite-plus-core`, the `vite@*` catalog override, and the `workerd` build policy intact when updating tools.
-- Use TypeScript for new application code. Keep reusable calculations and parsing independent of React. Follow `vite.config.ts` for formatting and linting. Avoid unrelated formatting changes.
+Keep the custom-domain base at `/` with `workersDev` and `previewUrls` disabled. Only pushes to `main` deploy the tested `dist/` from the same runner. Keep credentials out of the repository.
 
-## Verification and deployment
+## Verification
 
-Start with the closest relevant test. Add regression cases beside the affected code using `vite-plus/test`. Cover both accepted and rejected inputs for changes to answer checking. For gameplay changes, exercise timing boundaries, repeated input, and transitions as appropriate.
+- Start with the closest test. Add regression cases beside the affected code using `vite-plus/test`. Pair accepted notation variants with similar inputs that must fail.
+- For code, dependency, or configuration changes follow `.github/workflows/ci-cd.yml` in order. For deployment changes run `pnpm run deploy --dry-run` after building.
+- There is no automated browser runner. Check affected UI flows in a browser using `CONTRIBUTING.md`, including relevant timing boundaries, repeated input, focus, and transitions. For documentation changes check formatting, links, and commands.
 
-For code, dependency, or configuration changes, follow `.github/workflows/ci-cd.yml` in order:
+## Documentation and maintenance
 
-```bash
-pnpm run format:check
-pnpm run lint
-pnpm run check
-pnpm run test
-pnpm run build
-```
+Use forward slashes. In reader-facing Markdown use relative links with inline-code labels for tracked paths and `<kbd>` for keys. Use plain inline code for generated paths and all paths here.
 
-The test suite has no browser runner. For UI changes, check the affected flow in a browser using `pnpm run dev` or `pnpm run preview` after building. For documentation-only changes, check formatting, links, and command accuracy.
-
-Only pushes to `main` deploy the existing `dist/` on the same CI runner. For deployment changes, build and run `pnpm run deploy --dry-run`. Keep the custom-domain base at `/` and `workersDev` and `previewUrls` disabled in `cloudflare.config.ts`. Keep credentials out of the repository.
-
-## Documentation and completion
-
-Use forward slashes in paths. In reader-facing Markdown, link tracked paths with relative links and inline-code labels. Use inline code without links for generated paths and paths in this file. Use `<kbd>` for keyboard keys in reader-facing instructions.
-
-Update these instructions when project-wide assumptions change. Report the changes, checks performed, and any unverified behavior or limitations.
+Update these instructions when project-wide assumptions change. Report changes, checks, limitations, and unverified behavior.
