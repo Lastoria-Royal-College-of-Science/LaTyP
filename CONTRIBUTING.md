@@ -92,6 +92,10 @@ Vite and Vite+ versions live in [`pnpm-workspace.yaml`](pnpm-workspace.yaml). Ke
 
 Pushes and pull requests run the checks and build. Only a push to `main` publishes the resulting `dist/` from the same runner. Keep the custom-domain base at `/` with `workersDev` and `previewUrls` disabled. After publication, play a round on the public site and check the preview, answer feedback, timing, and review.
 
+## Commit messages
+
+Write commit messages in English and follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/).
+
 ## Pull requests
 
 Branch from `main`. Describe the player-visible effect and include examples for any rule changes. Include both automated tests and manual gameplay checks in your verification notes.
