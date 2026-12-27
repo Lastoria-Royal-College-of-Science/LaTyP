@@ -1,6 +1,8 @@
 # Contributing to LaTyP
 
-You can contribute a formula, report an unexpected answer, improve keyboard interaction, or fix a bug. For a question about scoring or answer checking, include the target formula, the exact LaTeX you typed, and what you expected to happen. Use code blocks so backslashes and braces survive Markdown rendering.
+Follow the [LRCS contribution guidelines](https://github.com/Lastoria-Royal-College-of-Science/.github/blob/main/CONTRIBUTING.md) and the LaTyP instructions below for the question bank, answer checking, and gameplay.
+
+For a question about scoring or answer checking, include the target formula, the exact LaTeX you typed, and what you expected to happen. Use code blocks so backslashes and braces survive Markdown rendering.
 
 ## Local development
 
@@ -92,15 +94,4 @@ Pushes and pull requests run the checks and build. Only a push to `main` publish
 
 ## Pull requests
 
-Branch from `main` and keep each pull request focused. Use [Conventional Commits](https://www.conventionalcommits.org/) for commit subjects.
-
-```text
-fix: preserve grouping in nested fractions
-test: cover free swaps when the question pool is exhausted
-```
-
-Open the pull request against `main`. Describe the player-visible effect, include examples for any rule changes, and list the automated and manual checks you ran.
-
-## Security
-
-Report suspected vulnerabilities privately to the maintainers. Keep credentials and sensitive reproduction details out of public issues and pull requests.
+Branch from `main`. Describe the player-visible effect and include examples for any rule changes. Include both automated tests and manual gameplay checks in your verification notes.
