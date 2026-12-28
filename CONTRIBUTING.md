@@ -76,9 +76,10 @@ pnpm run lint
 pnpm run check
 pnpm run test
 pnpm run build
+pnpm run test:dist
 ```
 
-Use `pnpm run preview` to inspect the production build in `dist/`. For deployment changes, run `pnpm run deploy --dry-run` after building to validate the assets locally without publishing.
+Use `pnpm run preview` to inspect the production build in `.cloudflare/output/v1/`. For deployment changes, run `pnpm run deploy --dry-run` after building to validate the assets locally without publishing.
 
 For documentation-only changes, run `pnpm run format:check` and verify links and documented commands.
 
@@ -90,7 +91,7 @@ Vite and Vite+ versions live in [`pnpm-workspace.yaml`](pnpm-workspace.yaml). Ke
 
 ## Publication
 
-Pushes and pull requests run the checks and build. Only a push to `main` publishes the resulting `dist/` from the same runner. Keep the custom-domain base at `/` with `workersDev` and `previewUrls` disabled. After publication, play a round on the public site and check the preview, answer feedback, timing, and review.
+Pushes and pull requests run the checks and build. Only a push to `main` publishes the tested Cloudflare Build Output from the same runner. Keep the custom-domain base at `/` with `workersDev` and `previewUrls` disabled. After publication, play a round on the public site and check the preview, answer feedback, timing, and review.
 
 ## Commit messages
 
