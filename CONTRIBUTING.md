@@ -21,6 +21,8 @@ Follow the [application structure](README.md#how-the-game-works). Keep the game 
 
 Use LaTyP for the product and `latyp` for the package and Worker. Write user-facing text, documentation, and code comments in English. Use forward slashes, relative links with inline-code labels for tracked paths, plain inline code for generated paths, and `<kbd>` for keys in reader-facing Markdown.
 
+Reuse existing package scripts and Vitest suites before adding standalone tools. Write new Node.js scripts in TypeScript unless a tool requires another format. Keep build output checks in [`tests/dist.test.ts`](tests/dist.test.ts) and run them after the production build.
+
 ## Adding or correcting a formula
 
 Edit the question bank in [`src/data/problems.ts`](src/data/problems.ts). Each entry has a unique ID, a difficulty, a LaTeX string, and an English label for the review screen.
